@@ -6,6 +6,19 @@ const path = require('path');
 
 const SECTIONS = ['What Changed', 'Why It Matters', 'What To Tell Customers'];
 
+// The pull request template puts a prompt under each heading. A section that still holds that
+// prompt was never filled in, so it counts as missing instead of being copied in as the answer.
+const TEMPLATE = path.join(__dirname, '..', '.github', 'PULL_REQUEST_TEMPLATE.md');
+
+function prompts(template) {
+  if (template === undefined) {
+    try { template = fs.readFileSync(TEMPLATE, 'utf8'); } catch { template = ''; }
+  }
+  const found = {};
+  for (const name of SECTIONS) found[name] = section(template, name);
+  return found;
+}
+
 function section(body, name) {
   const text = String(body || '').replace(/\r\n/g, '\n');
   const lines = text.split('\n');
@@ -16,9 +29,12 @@ function section(body, name) {
   return (end === -1 ? rest : rest.slice(0, end)).join('\n').trim();
 }
 
-function buildIssue(pr) {
+function buildIssue(pr, template = prompts()) {
   const parts = SECTIONS.map((name) => {
-    const text = section(pr.body, name);
+    let text = section(pr.body, name);
+    // Take the prompt out wherever it sits, so a kept prompt with an answer under it keeps only the answer.
+    const prompt = template[name];
+    if (prompt) text = text.split(prompt).join('').trim();
     return `### ${name}\n\n${text || '_Missing in the pull request. Ask the author._'}`;
   });
   const body = [
@@ -51,4 +67,4 @@ if (require.main === module) {
   console.log(`Wrote ${path.join(outDir, 'title.txt')} and ${path.join(outDir, 'body.md')}`);
 }
 
-module.exports = { section, buildIssue };
+module.exports = { section, buildIssue, prompts };
