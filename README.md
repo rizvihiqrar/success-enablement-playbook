@@ -8,7 +8,7 @@ Product guides kept in Git, a review task opened for the enablement owner on eve
 
 | Part | What it shows |
 | --- | --- |
-| [Guides](playbook/) | Onboarding, release notes and troubleshooting, written as Markdown with an owner, a review date and a product version |
+| [Guides](playbook/) | Onboarding (including a customer migration and adoption playbook), release notes and troubleshooting, written as Markdown with an owner, a review date and a product version |
 | [Release workflow](.github/workflows/release-to-kb.yml) | A merged pull request labelled `customer-facing` opens a review issue with a draft summary and a checklist |
 | [Triage simulator](https://rizvihiqrar.github.io/success-enablement-playbook/) | Three practice scenarios: pick the right next step and read why |
 
