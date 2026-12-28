@@ -1,0 +1,15 @@
+When: reminders wrong
+Needs: check the time zone
+Needs: check spam
+
+When: saved filters are private
+Needs: sharing is planned
+Needs: up to 50 filters
+
+When: nothing fixes it
+Needs: pass to the support team
+Needs: do not guess a cause
+
+When: the account is locked
+Needs: wait 15 minutes
+Needs: reset link
