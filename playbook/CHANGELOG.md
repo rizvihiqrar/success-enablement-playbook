@@ -2,6 +2,11 @@
 
 Every release note in `release-notes/` must be listed here with the date and the guides it changed. The playbook check fails if one is missing.
 
+## 2026-12-28: Support knowledge base starter
+
+- New: a [knowledge base](knowledge-base/article-template.md) with an article template, 8 example articles, an error-to-fix lookup and an offline search page
+- New: a knowledge base check (missing sections, links, image alt text, stale review dates) and a test that the search page is current, both run by `npm run check`
+
 ## 2026-12-28: Your first safe import
 
 - New guide: [your first safe import](onboarding/safe-import/first-safe-import.md), with a [column list](onboarding/safe-import/column-list.md), three practice files with seeded mistakes, an [answer key](onboarding/safe-import/answer-key.md) and a [quiz](onboarding/safe-import/quiz.md)

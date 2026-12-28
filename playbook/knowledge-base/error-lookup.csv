@@ -1,0 +1,16 @@
+error,meaning,article
+E-1001,Wrong email or password,kb-101-cannot-sign-in
+"Wrong email or password",The email or the password does not match,kb-101-cannot-sign-in
+E-1002,The account is locked for 15 minutes,kb-102-account-locked
+"Too many tries. Try again in 15 minutes.",Five wrong tries in a row locked the account,kb-102-account-locked
+E-1003,This is a team account that signs in through the company page,kb-108-company-sign-in
+"Use your company page to sign in",A password cannot be used on a team account,kb-108-company-sign-in
+E-1004,The reset email was sent but has not been seen,kb-103-reset-email-missing
+"Check your inbox",The reset email is on its way or in spam,kb-103-reset-email-missing
+E-2001,The reminder could not be sent,kb-105-reminder-not-sent
+"Reminder could not be sent",The reminder was not delivered,kb-105-reminder-not-sent
+Reminder at the wrong hour,The time zone in the profile is not the customer's own,kb-104-reminder-time-off
+E-3001,The saved filter was not found,kb-106-filter-not-found
+"Filter not found",The filter is private to another person or was deleted,kb-106-filter-not-found
+E-3002,The customer has 50 saved filters,kb-107-filter-limit
+"You have reached 50 saved filters",One filter must be deleted before a new one can be saved,kb-107-filter-limit

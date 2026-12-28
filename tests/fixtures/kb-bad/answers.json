@@ -1,0 +1,42 @@
+{
+  "asOf": "2026-12-28",
+  "note": "Seeded problems, one each. The check must find exactly these and nothing else.",
+  "problems": [
+    {
+      "file": "kb-b01-no-cause.md",
+      "code": "missing-section"
+    },
+    {
+      "file": "kb-b02-no-owner.md",
+      "code": "missing-field"
+    },
+    {
+      "file": "kb-b03-stale.md",
+      "code": "stale"
+    },
+    {
+      "file": "kb-b04-missing-article.md",
+      "code": "missing-article"
+    },
+    {
+      "file": "kb-b05-broken-link.md",
+      "code": "broken-link"
+    },
+    {
+      "file": "kb-b06-no-alt.md",
+      "code": "image-no-alt"
+    },
+    {
+      "file": "error-lookup.csv",
+      "code": "lookup-unknown-article"
+    },
+    {
+      "file": "kb-b07-orphan.md",
+      "code": "not-in-lookup"
+    },
+    {
+      "file": "kb-b09-future.md",
+      "code": "future-date"
+    }
+  ]
+}

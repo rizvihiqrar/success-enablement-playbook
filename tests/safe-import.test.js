@@ -172,7 +172,7 @@ test('links in the lesson resolve, and the front matter and changelog are in pla
 });
 
 test('the omitted steps claims file has the first-import claim, and the lesson covers every step', () => {
-  const claims = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'omitted-steps.claims.txt'), 'utf8');
+  const claims = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'omitted-steps.claims.txt'), 'utf8').replace(/\r\n/g, '\n');
   assert.match(claims, /When: first import\nNeeds: back up\nNeeds: dry run\nNeeds: count/);
   const { check: omitted, readPlaybook } = require('../scripts/omitted-steps.js');
   const r = omitted(readPlaybook(root), claims);

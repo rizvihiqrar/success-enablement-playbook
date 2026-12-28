@@ -1,0 +1,10 @@
+error,meaning,article
+B-001,No cause section,kb-b01-no-cause
+B-002,No owner,kb-b02-no-owner
+B-003,Stale,kb-b03-stale
+B-004,Missing article,kb-b04-missing-article
+B-005,Broken link,kb-b05-broken-link
+B-006,No alt,kb-b06-no-alt
+B-008,Good,kb-b08-good
+B-099,Points nowhere,kb-b77-ghost
+B-009,Review date in the future,kb-b09-future
