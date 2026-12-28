@@ -8,7 +8,7 @@ Product guides kept in Git, a review task opened for the enablement owner on eve
 
 | Part | What it shows |
 | --- | --- |
-| [Guides](playbook/) | Onboarding (including a customer migration and adoption playbook), release notes and troubleshooting, written as Markdown with an owner, a review date and a product version |
+| [Guides](playbook/) | Onboarding (including a customer migration and adoption playbook and a [first safe import lesson](playbook/onboarding/safe-import/first-safe-import.md) with practice files), release notes and troubleshooting, written as Markdown with an owner, a review date and a product version |
 | [Release workflow](.github/workflows/release-to-kb.yml) | A merged pull request labelled `customer-facing` opens a review issue with a draft summary and a checklist |
 | [Triage simulator](https://rizvihiqrar.github.io/success-enablement-playbook/) | Three practice scenarios: pick the right next step and read why |
 
@@ -66,7 +66,7 @@ Needs: do not guess a cause
 
 A page makes the claim when one line of it has all the words of the `When:` line. It covers a step when one of its lines has all the words of the `Needs:` line, or when it links to another guide that does (one hop, by file name such as `cannot-sign-in.md`). Small words such as "the" and "must" are ignored, and a word matches the same word with an ordinary ending (s, es, d, ed, ing, er, ers) when the shorter one has 4 or more letters (state, states; list, listing), so "user" is not "username". The report is Markdown: each claim, each page that makes it, and each step marked Covered, Covered by a link, or Missing.
 
-The result on the 8 guides today, with 4 claims: 1 step is left out on 1 page. The sign-in guide ("If Nothing Fixes It") says to pass the case to the support team but, unlike the reminders guide, does not say not to guess a cause. The other claims (reminders at the wrong time, saved filters being private, the locked account) are fully covered, some by a link to another guide.
+The result on the 12 pages today (8 guides and the 4 pages of the safe import lesson), with 5 claims: 1 step is left out on 1 page. The sign-in guide ("If Nothing Fixes It") says to pass the case to the support team but, unlike the reminders guide, does not say not to guess a cause. The other claims (reminders at the wrong time, saved filters being private, the locked account, a first import) are fully covered, some by a link to another guide.
 
 The check is read-only: it never changes a guide. `npm run check` prints the report as information and never fails because of it. `npm run omitted:strict` exits with an error when at least one step is left out, when a limit cut the reading short, or when nothing could be checked (an empty or mistyped claims file).
 
@@ -81,7 +81,7 @@ Limits:
 
 | Folder | What is in it |
 | --- | --- |
-| `playbook/` | Guides: onboarding, release-notes, troubleshooting, CHANGELOG.md |
+| `playbook/` | Guides: onboarding (with `safe-import/`: lesson, column list, practice files, answer key, quiz), release-notes, troubleshooting, CHANGELOG.md |
 | `scripts/` | `release-to-kb.js` (builds the review issue), `check-playbook.js` (the check), `omitted-steps.claims.txt` (the claims the omitted steps check reads) |
 | `scripts/repeated-claims.js`, `tests/repeated-claims.test.js` | The repeated claims check and its tests, with saved cases in `tests/fixtures/` |
 | `scripts/omitted-steps.js`, `tests/omitted-steps.test.js` | The omitted steps check and its tests, with saved cases in `tests/fixtures/` |

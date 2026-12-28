@@ -12,7 +12,7 @@ You do not need to read code. You need to open two browser tabs, find one line i
 
 ## Open The Tools
 
-1. Open the page where the problem happens, in a private window if the customer cannot do so, so that extensions are off.
+1. Open the page where the problem happens, in a private window so that extensions are off. If the customer cannot, ask them to turn their extensions off.
 2. Press F12, or right-click the page and choose Inspect.
 3. Open the **Console** tab and the **Network** tab. Keep both open.
 4. Do the steps that cause the problem, once, slowly.
