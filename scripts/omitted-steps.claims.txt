@@ -13,3 +13,8 @@ Needs: do not guess a cause
 When: the account is locked
 Needs: wait 15 minutes
 Needs: reset link
+
+When: first import
+Needs: back up
+Needs: dry run
+Needs: count

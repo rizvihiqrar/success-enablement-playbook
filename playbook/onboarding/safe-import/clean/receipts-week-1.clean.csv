@@ -1,0 +1,7 @@
+receipt id,item,received,quantity,shelf
+R-1001,tea-tin,2026-03-02,12,A1
+R-1002,jam-jar,2026-03-02,24,A2
+R-1003,oat-bag,2026-03-03,10,B1
+R-1004,milk-box,2026-03-03,6,C1
+R-1005,tea-tin,2026-03-04,12,A1
+R-1006,jam-jar,2026-03-04,18,A2

@@ -313,7 +313,7 @@ test('the real claims file reads cleanly and the guides are found by file name',
   const r = check(pages, fs.readFileSync(path.join(__dirname, '..', 'scripts', 'omitted-steps.claims.txt'), 'utf8'));
   assert.strictEqual(r.state, 'ready');
   assert.deepStrictEqual(r.issues, []);
-  assert.strictEqual(r.counts.claims, 4); // the number of gaps changes as the guides are fixed, so it is not pinned here
+  assert.strictEqual(r.counts.claims, 5); // the number of gaps changes as the guides are fixed, so it is not pinned here
 });
 
 test('only ordinary endings count: user is not username, time is not timeout, sign is not signature', () => {

@@ -1,0 +1,34 @@
+# An invented business: Harbourlight Supplies, a small shop that receives stock every week.
+# All names and values are made up. Check a practice file with the import-checks tool:
+#   node src/cli.ts <file> --spec <this file> --scan-only
+name: Stock Receipts Upload
+description: One line for each box of stock that arrived. The file is comma-delimited with a header line.
+delimiter: comma
+columns:
+  - name: receipt id
+    description: A short code, different on every line.
+    required: true
+    maxLength: 8
+    unique: true
+    example: R-1001
+  - name: item
+    required: true
+    maxLength: 12
+    example: tea-tin
+  - name: received
+    description: The day the box arrived, written year-month-day.
+    required: true
+    type: date
+    dateFormat: YYYY-MM-DD
+    example: 2026-03-02
+  - name: quantity
+    description: How many in the box. A whole number, 1 or more.
+    required: true
+    type: integer
+    min: 1
+    example: 12
+  - name: shelf
+    description: Must be one of the codes in the shelf list.
+    required: true
+    lookup: { file: shelves.csv, column: code }
+    example: A1
