@@ -30,12 +30,31 @@ npm run check
 
 No packages are needed, only Node 20 or newer. The simulator is a plain web page: [open it live](https://rizvihiqrar.github.io/success-enablement-playbook/), or open `docs/index.html`.
 
+## Repeated Claims Check
+
+Guides drift apart when the same claim is copied to several pages and only one copy is updated. This check reads every guide in `playbook/` and lists two things: sentences that appear word for word on more than one page, and drifted copies, where one page adds a condition that another page leaves out.
+
+```
+npm run claims
+```
+
+For example (invented), one page says "Reset links stop working after 24 hours." and another says "Reset links stop working." The report names both pages and shows that the first one adds "after 24 hours".
+
+The check is read-only: it never changes a guide. `npm run check` prints the report as information and never fails because of it. `npm run claims:strict` exits with an error when there is at least one drifted claim, for anyone who wants it to fail.
+
+Limits:
+
+- Sentences are compared after capitals, punctuation and extra spaces are ignored, so only the same words in the same order match.
+- A drifted copy must add a word from a fixed list of condition words (if, unless, only, after, before, when, within and similar), at most 8 extra words.
+- It reads up to 30 pages and 800 sentences, and 60,000 characters per page.
+
 ## Files
 
 | Folder | What is in it |
 | --- | --- |
 | `playbook/` | Guides: onboarding, release-notes, troubleshooting, CHANGELOG.md |
 | `scripts/` | `release-to-kb.js` (builds the review issue), `check-playbook.js` (the check) |
+| `scripts/repeated-claims.js`, `tests/repeated-claims.test.js` | The repeated claims check and its tests, with saved cases in `tests/fixtures/` |
 | `tests/` | Tests for both scripts and the simulator scenarios |
 | `docs/` | The triage simulator (plain HTML, CSS and JavaScript) |
 | `.github/` | Pull request template and the two workflows |
