@@ -1,0 +1,81 @@
+[
+  {
+    "label": "A scheduled report with a step left out",
+    "claims": "When: a report can be scheduled\nNeeds: choose a recipient list\nNeeds: set the time zone",
+    "pages": [
+      {
+        "name": "Reports guide",
+        "text": "# Reports\n\nA report can be scheduled to run every week.\n1. Choose a recipient list on the Schedule tab.\n2. Set the time zone so it arrives at the right hour."
+      },
+      {
+        "name": "Quick start",
+        "text": "# Quick start\n\nWith one click a report can be scheduled for Monday morning.\nChoose a recipient list first."
+      },
+      {
+        "name": "Release notes",
+        "text": "This release means a report can be scheduled from the mobile app too."
+      }
+    ],
+    "expected": {
+      "counts": {
+        "pages": 3,
+        "claims": 1,
+        "making": 3,
+        "gaps": 3,
+        "gapPages": 2,
+        "unmade": 0
+      },
+      "markdown": "# Omitted Steps\n\n3 pages · 1 claim · 3 steps left out on 2 pages\n\n## When a report can be scheduled\nNeeds: choose a recipient list; set the time zone\n\n### Release notes\n- Missing: choose a recipient list\n- Missing: set the time zone\n\n### Quick start\n- Covered: choose a recipient list\n- Missing: set the time zone\n\n### Reports guide\n- Covered: choose a recipient list\n- Covered: set the time zone"
+    }
+  },
+  {
+    "label": "Every step covered, one by a link",
+    "claims": "When: a report can be scheduled\nNeeds: choose a recipient list\nNeeds: set the time zone",
+    "pages": [
+      {
+        "name": "Reports guide",
+        "text": "A report can be scheduled to run every week.\nChoose a recipient list on the Schedule tab.\nSet the time zone so it arrives at the right hour."
+      },
+      {
+        "name": "Quick start",
+        "text": "A report can be scheduled for Monday morning.\nChoose a recipient list first.\nFor the time zone, see the [Reports guide](reports-guide.md)."
+      }
+    ],
+    "expected": {
+      "counts": {
+        "pages": 2,
+        "claims": 1,
+        "making": 2,
+        "gaps": 0,
+        "gapPages": 0,
+        "unmade": 0
+      },
+      "markdown": "# Omitted Steps\n\n2 pages · 1 claim · 0 steps left out on 0 pages\n\n## When a report can be scheduled\nNeeds: choose a recipient list; set the time zone\n\n### Quick start\n- Covered: choose a recipient list\n- Covered by a link to Reports guide: set the time zone\n\n### Reports guide\n- Covered: choose a recipient list\n- Covered: set the time zone"
+    }
+  },
+  {
+    "label": "No page makes the claim",
+    "claims": "When: a report can be scheduled\nNeeds: choose a recipient list\nNeeds: set the time zone",
+    "pages": [
+      {
+        "name": "Billing",
+        "text": "Invoices are issued on the first day of each month."
+      },
+      {
+        "name": "Export",
+        "text": "Exports are limited to 10,000 rows at a time."
+      }
+    ],
+    "expected": {
+      "counts": {
+        "pages": 2,
+        "claims": 1,
+        "making": 0,
+        "gaps": 0,
+        "gapPages": 0,
+        "unmade": 1
+      },
+      "markdown": "# Omitted Steps\n\n2 pages · 1 claim · 0 steps left out on 0 pages\n\n## When a report can be scheduled\nNeeds: choose a recipient list; set the time zone\n\nNo page makes this claim."
+    }
+  }
+]

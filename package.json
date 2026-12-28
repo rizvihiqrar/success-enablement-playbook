@@ -5,9 +5,11 @@
   "private": true,
   "scripts": {
     "test": "node --test",
-    "check": "node scripts/check-playbook.js && node scripts/repeated-claims.js",
+    "check": "node scripts/check-playbook.js && node scripts/repeated-claims.js && node scripts/omitted-steps.js",
     "claims": "node scripts/repeated-claims.js",
-    "claims:strict": "node scripts/repeated-claims.js --strict"
+    "claims:strict": "node scripts/repeated-claims.js --strict",
+    "omitted": "node scripts/omitted-steps.js",
+    "omitted:strict": "node scripts/omitted-steps.js --strict"
   },
   "engines": {
     "node": ">=20"
