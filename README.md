@@ -8,7 +8,7 @@ Product guides kept in Git, a review task opened for the enablement owner on eve
 
 | Part | What it shows |
 | --- | --- |
-| [Guides](playbook/) | Onboarding (including a customer migration and adoption playbook and a [first safe import lesson](playbook/onboarding/safe-import/first-safe-import.md) with practice files), release notes and troubleshooting, written as Markdown with an owner, a review date and a product version |
+| [Guides](playbook/) | Onboarding (including a customer migration and adoption playbook and a [first safe import lesson](playbook/onboarding/safe-import/first-safe-import.md) with practice files), a [support knowledge base](playbook/knowledge-base/) with a [search page](playbook/knowledge-base/search.html), release notes and troubleshooting, written as Markdown with an owner, a review date and a product version |
 | [Release workflow](.github/workflows/release-to-kb.yml) | A merged pull request labelled `customer-facing` opens a review issue with a draft summary and a checklist |
 | [Triage simulator](https://rizvihiqrar.github.io/success-enablement-playbook/) | Three practice scenarios: pick the right next step and read why |
 
@@ -66,7 +66,7 @@ Needs: do not guess a cause
 
 A page makes the claim when one line of it has all the words of the `When:` line. It covers a step when one of its lines has all the words of the `Needs:` line, or when it links to another guide that does (one hop, by file name such as `cannot-sign-in.md`). Small words such as "the" and "must" are ignored, and a word matches the same word with an ordinary ending (s, es, d, ed, ing, er, ers) when the shorter one has 4 or more letters (state, states; list, listing), so "user" is not "username". The report is Markdown: each claim, each page that makes it, and each step marked Covered, Covered by a link, or Missing.
 
-The result on the 12 pages today (8 guides and the 4 pages of the safe import lesson), with 5 claims: 1 step is left out on 1 page. The sign-in guide ("If Nothing Fixes It") says to pass the case to the support team but, unlike the reminders guide, does not say not to guess a cause. The other claims (reminders at the wrong time, saved filters being private, the locked account, a first import) are fully covered, some by a link to another guide.
+The result on the 21 pages today (8 guides, the 4 pages of the safe import lesson, and the 8 knowledge base articles and their template), with 5 claims: 1 step is left out on 1 page. The sign-in guide ("If Nothing Fixes It") says to pass the case to the support team but, unlike the reminders guide, does not say not to guess a cause. The other claims (reminders at the wrong time, saved filters being private, the locked account, a first import) are fully covered, some by a link to another guide.
 
 The check is read-only: it never changes a guide. `npm run check` prints the report as information and never fails because of it. `npm run omitted:strict` exits with an error when at least one step is left out, when a limit cut the reading short, or when nothing could be checked (an empty or mistyped claims file).
 
@@ -77,14 +77,32 @@ Limits:
 - A link counts for one hop only, and a page linking to itself covers nothing.
 - The changelog is not read, because it lists changes, not steps.
 
+## Support Knowledge Base
+
+A starter for a help centre: an [article template](playbook/knowledge-base/article-template.md), 8 example articles for Tasklane, an [error-to-fix lookup](playbook/knowledge-base/error-lookup.csv) so a support person can go from the words on a customer's screen to the article, and a [search page](playbook/knowledge-base/search.html) that works offline (open the file in a browser).
+
+Each article has a title, product area, last reviewed date and owner, then five sections: Symptom, Cause, Fix, If That Does Not Work and Related Articles. To add one, copy the template, give it the next id (`kb-109-short-name.md`; the file name is the id), add a row to `error-lookup.csv` and run:
+
+```
+npm run kb
+npm run kb:build
+```
+
+`npm run kb` is the knowledge base check. It finds an article with a missing section or front matter field, a broken link or a link to an article that is not there, an image with no alt text, a last reviewed date older than 90 days or after the check date, a lookup row that names no article, and an article that is in no lookup row. It exits 0 when clean, 1 when it finds problems and 2 when its input is bad. `--as-of` is required and takes a date such as `2026-12-28`, or the word `today`. The clock is read only when you write `today`, which is what `npm run check` and `npm run kb` use, so a review that is more than 90 days old fails the build. The tests use fixed dates. `--max-age` changes the 90 days and `--root` points it at another folder. Only files named `kb-*.md` are articles, so a README or the template in the folder is left alone.
+
+`npm run kb:build` rebuilds the search page from the articles, and prints a warning on stderr for each lookup row it has to leave out (a row naming an article that is not there). `npm run check` runs the knowledge base check and fails if the checked-in page is not what the articles would build, so the page cannot drift. Nine seeded mistakes, one of each kind, are in `tests/fixtures/kb-bad/` with an answer list, and the tests make sure the check finds those and nothing else.
+
+Limits of the link reader: it finds links written like `[text](file.md)` and images like `![alt](file.svg)` on one line. A link with a space or a bracket in its target, an image inside a link (`[![alt](a.svg)](b.md)`), and a link split over two lines are not supported. Web and mail links are not followed, and links inside code are ignored.
+
 ## Files
 
 | Folder | What is in it |
 | --- | --- |
-| `playbook/` | Guides: onboarding (with `safe-import/`: lesson, column list, practice files, answer key, quiz), release-notes, troubleshooting, CHANGELOG.md |
+| `playbook/` | Guides: onboarding (with `safe-import/`: lesson, column list, practice files, answer key, quiz), knowledge-base (template, 8 articles, error lookup, search page, images), release-notes, troubleshooting, CHANGELOG.md |
 | `scripts/` | `release-to-kb.js` (builds the review issue), `check-playbook.js` (the check), `omitted-steps.claims.txt` (the claims the omitted steps check reads) |
 | `scripts/repeated-claims.js`, `tests/repeated-claims.test.js` | The repeated claims check and its tests, with saved cases in `tests/fixtures/` |
 | `scripts/omitted-steps.js`, `tests/omitted-steps.test.js` | The omitted steps check and its tests, with saved cases in `tests/fixtures/` |
+| `scripts/kb-check.js`, `scripts/build-kb-search.js`, `tests/kb-check.test.js`, `tests/kb-search.test.js` | The knowledge base check, the search page builder and their tests, with seeded bad examples in `tests/fixtures/kb-bad/` |
 | `tests/` | Tests for the scripts and the simulator scenarios |
 | `docs/` | The triage simulator (plain HTML, CSS and JavaScript) |
 | `.github/` | Pull request template and the two workflows |
