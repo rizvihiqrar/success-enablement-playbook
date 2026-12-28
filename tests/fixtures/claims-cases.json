@@ -1,0 +1,72 @@
+[
+  {
+    "label": "A reset time that drifted",
+    "pages": [
+      {
+        "name": "Sign-in guide",
+        "text": "# Sign in\n\nIf you forget your password, choose Forgot password on the sign-in page.\nReset links stop working after 24 hours.\nAfter five wrong attempts the account is locked for 15 minutes."
+      },
+      {
+        "name": "Account FAQ",
+        "text": "# Account FAQ\n\n- Reset links stop working.\n- After five wrong attempts the account is locked for 15 minutes.\n- Team accounts sign in through the company page."
+      },
+      {
+        "name": "Support macro",
+        "text": "Hello, please use Forgot password with the address you signed up with.\nReset links stop working after 24 hours, so use the newest email."
+      }
+    ],
+    "expected": {
+      "counts": {
+        "pages": 3,
+        "sentences": 8,
+        "repeated": 1,
+        "drifted": 1
+      },
+      "firstClaim": "Reset links stop working."
+    }
+  },
+  {
+    "label": "Copied word for word",
+    "pages": [
+      {
+        "name": "Onboarding",
+        "text": "## Week 1\n\n- Create a free test workspace and add three team members.\n- Set a reminder and change who a task is assigned to."
+      },
+      {
+        "name": "Training deck notes",
+        "text": "Create a free test workspace and add three team members.\nSet a reminder and change who a task is assigned to.\nSaved filters are private to the person who creates them."
+      }
+    ],
+    "expected": {
+      "counts": {
+        "pages": 2,
+        "sentences": 5,
+        "repeated": 2,
+        "drifted": 0
+      },
+      "firstClaim": "Create a free test workspace and add three team members."
+    }
+  },
+  {
+    "label": "Nothing repeated",
+    "pages": [
+      {
+        "name": "Billing",
+        "text": "Invoices are issued on the first day of each month."
+      },
+      {
+        "name": "Export",
+        "text": "Exports are limited to 10,000 rows at a time."
+      }
+    ],
+    "expected": {
+      "counts": {
+        "pages": 2,
+        "sentences": 2,
+        "repeated": 0,
+        "drifted": 0
+      },
+      "firstClaim": null
+    }
+  }
+]
