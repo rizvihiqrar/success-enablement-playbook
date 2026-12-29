@@ -38,7 +38,7 @@ Guides drift apart when the same claim is copied to several pages and only one c
 npm run claims
 ```
 
-For example (invented), one page says "Reset links stop working after 24 hours." and another says "Reset links stop working." The report names both pages and shows that the first one adds "after 24 hours".
+For example (illustrative), one page says "Reset links stop working after 24 hours." and another says "Reset links stop working." The report names both pages and shows that the first one adds "after 24 hours".
 
 The check is read-only: it never changes a guide. `npm run check` prints the report as information and never fails because of it. `npm run claims:strict` exits with an error when there is at least one drifted claim, for anyone who wants it to fail.
 
@@ -90,7 +90,7 @@ npm run kb:build
 
 `npm run kb` is the knowledge base check. It finds an article with a missing section or front matter field, a broken link or a link to an article that is not there, an image with no alt text, a last reviewed date older than 90 days or after the check date, a lookup row that names no article, and an article that is in no lookup row. It exits 0 when clean, 1 when it finds problems and 2 when its input is bad. `--as-of` is required and takes a date such as `2026-12-28`, or the word `today`. The clock is read only when you write `today`, which is what `npm run check` and `npm run kb` use, so a review that is more than 90 days old fails the build. The tests use fixed dates. `--max-age` changes the 90 days and `--root` points it at another folder. Only files named `kb-*.md` are articles, so a README or the template in the folder is left alone.
 
-`npm run kb:build` rebuilds the search page from the articles, and prints a warning on stderr for each lookup row it has to leave out (a row naming an article that is not there). `npm run check` runs the knowledge base check and fails if the checked-in page is not what the articles would build, so the page cannot drift. Nine seeded mistakes, one of each kind, are in `tests/fixtures/kb-bad/` with an answer list, and the tests make sure the check finds those and nothing else.
+`npm run kb:build` rebuilds the search page from the articles, and prints a warning on stderr for each lookup row it has to leave out (a row naming an article that is not there). `npm run check` runs the knowledge base check and fails if the checked-in page is not what the articles would build, so the page cannot drift. Nine built-in mistakes, one of each kind, are in `tests/fixtures/kb-bad/` with an answer list, and the tests make sure the check finds those and nothing else.
 
 Limits of the link reader: it finds links written like `[text](file.md)` and images like `![alt](file.svg)` on one line. A link with a space or a bracket in its target, an image inside a link (`[![alt](a.svg)](b.md)`), and a link split over two lines are not supported. Web and mail links are not followed, and links inside code are ignored.
 
@@ -102,7 +102,7 @@ Limits of the link reader: it finds links written like `[text](file.md)` and ima
 | `scripts/` | `release-to-kb.js` (builds the review issue), `check-playbook.js` (the check), `omitted-steps.claims.txt` (the claims the omitted steps check reads) |
 | `scripts/repeated-claims.js`, `tests/repeated-claims.test.js` | The repeated claims check and its tests, with saved cases in `tests/fixtures/` |
 | `scripts/omitted-steps.js`, `tests/omitted-steps.test.js` | The omitted steps check and its tests, with saved cases in `tests/fixtures/` |
-| `scripts/kb-check.js`, `scripts/build-kb-search.js`, `tests/kb-check.test.js`, `tests/kb-search.test.js` | The knowledge base check, the search page builder and their tests, with seeded bad examples in `tests/fixtures/kb-bad/` |
+| `scripts/kb-check.js`, `scripts/build-kb-search.js`, `tests/kb-check.test.js`, `tests/kb-search.test.js` | The knowledge base check, the search page builder and their tests, with built-in bad examples in `tests/fixtures/kb-bad/` |
 | `scripts/ai-use-check.js`, `tests/ai-use.test.js` | The AI use pack check (register, guide table and checklist agree; no tool takes Restricted data; an overdue review fails) and its tests |
 | `tests/` | Tests for the scripts and the simulator scenarios |
 | `docs/` | The triage simulator (plain HTML, CSS and JavaScript) |

@@ -184,8 +184,8 @@ test('the omitted steps claims file has the first-import claim, and the lesson c
   for (const p of claim.pages) assert.strictEqual(p.missing, 0, `${p.page} leaves out a step of the first-import claim`);
 });
 
-test('the lesson says seeded, never the other word', () => {
+test('the lesson says built-in mistakes, never planted or seeded', () => {
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.md'))) {
-    assert.doesNotMatch(read(f), /planted/i, `${f} says planted`);
+    assert.doesNotMatch(read(f), /planted|seeded/i, `${f} says planted or seeded`);
   }
 });

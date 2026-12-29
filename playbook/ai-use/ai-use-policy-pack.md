@@ -6,9 +6,9 @@ applies_to: Tasklane 4.2
 
 # AI Use Policy Pack
 
-Use this to decide which AI tools your team may use, what may be typed into each one, and how the rule gets from a document to daily habit. It is written for a team lead or an enablement owner who has no legal or security background. It is a worked example on an invented company, not legal advice: have your own legal and security people read it before you adopt it.
+Use this to decide which AI tools your team may use, what may be typed into each one, and how the rule gets from a document to daily habit. It is written for a team lead or an enablement owner who has no legal or security background. It is a worked example on a mock company, not legal advice: have your own legal and security people read it before you adopt it.
 
-The invented company is **Harbourlight Supplies**, a small shop with a support team and a Tasklane account. Every tool, name and date here is made up.
+The mock company is **Harbourlight Supplies**, a small shop with a support team and a Tasklane account. Every tool, name and date here is mock.
 
 ## Who This Is For
 
