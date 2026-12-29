@@ -148,3 +148,12 @@ test('the changelog is not compared with the guides', () => {
   assert.ok(names.length > 5);
   assert.ok(!names.includes('CHANGELOG.md'));
 });
+
+test('a folder README.md is not read as a guide', () => {
+  const os = require('os');
+  const fs = require('fs');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'claims-'));
+  fs.writeFileSync(path.join(root, 'guide.md'), '# Guide\n\nReset links stop working after 24 hours.\n');
+  fs.writeFileSync(path.join(root, 'README.md'), '# Folder\n\nReset links stop working after 24 hours.\n');
+  assert.deepStrictEqual(readPlaybook(root).map((p) => p.name), ['guide.md']);
+});

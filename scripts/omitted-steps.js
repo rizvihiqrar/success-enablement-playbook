@@ -198,6 +198,7 @@ function markdownFiles(dir) {
 function readPlaybook(root) {
   return markdownFiles(root)
     .filter((file) => path.basename(file) !== 'CHANGELOG.md') // the changelog lists changes, not steps
+    .filter((file) => path.basename(file) !== 'README.md') // a folder README describes the folder; it is not a guide
     .map((file) => ({ name: path.basename(file, '.md'), text: fs.readFileSync(file, 'utf8') }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
