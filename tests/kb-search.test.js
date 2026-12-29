@@ -102,7 +102,8 @@ test('articles are sorted by title, and an article with no title falls back to i
 });
 
 // Runs the page's own script against a very small fake page, then types into the box.
-function openPage(page) {
+function openPage(pageText) {
+  const page = pageText.replace(/\r\n/g, '\n'); // a Windows checkout may turn line ends into CRLF
   const make = (tag) => {
     const el = {
       tag, className: '', value: '', hidden: false, attrs: {}, listeners: {}, children: [], _text: '',

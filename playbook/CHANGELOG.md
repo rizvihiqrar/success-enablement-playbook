@@ -2,6 +2,12 @@
 
 Every release note in `release-notes/` must be listed here with the date and the guides it changed. The playbook check fails if one is missing.
 
+## 2026-12-28: AI use policy pack
+
+- New guide: [AI use policy pack](ai-use/ai-use-policy-pack.md) with a [tool register](ai-use/tools-register.csv), the four kinds of data, rules for every tool, a four-week rollout, training and a review cadence, and a [rollout and training checklist](ai-use/rollout-and-training-checklist.md)
+- New: an AI use check that keeps the register, the guide's table and the checklist in step, and fails a tool whose review is overdue, run by `npm run check`
+- Updated: [web troubleshooting for support engineers](troubleshooting/web-troubleshooting-for-support.md) points to it
+
 ## 2026-12-28: Support knowledge base starter
 
 - New: a [knowledge base](knowledge-base/article-template.md) with an article template, 8 example articles, an error-to-fix lookup and an offline search page
