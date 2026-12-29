@@ -28,7 +28,8 @@ function frontMatter(text) {
 function checkPlaybook(root, today = new Date()) {
   const errors = [];
   const warnings = [];
-  const files = markdownFiles(root);
+  // A folder README.md describes the folder for GitHub readers; it is not a guide, so it needs no front matter.
+  const files = markdownFiles(root).filter((f) => path.basename(f) !== 'README.md');
   const changelogPath = path.join(root, 'CHANGELOG.md');
   const changelog = fs.existsSync(changelogPath) ? fs.readFileSync(changelogPath, 'utf8') : '';
   if (!changelog) errors.push('CHANGELOG.md is missing');

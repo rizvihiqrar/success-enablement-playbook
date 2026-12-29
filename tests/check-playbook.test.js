@@ -58,3 +58,10 @@ test('a guide not reviewed for 90 days is a warning, not an error', () => {
   assert.deepStrictEqual(result.errors, []);
   assert.strictEqual(result.warnings.length, 1);
 });
+
+test('a folder README.md needs no front matter and is not counted as a guide', () => {
+  const root = makePlaybook({ 'CHANGELOG.md': '# Changelog\n', 'a/guide.md': fm(), 'a/README.md': '# About this folder\n' });
+  const r = checkPlaybook(root, today);
+  assert.deepStrictEqual(r.errors, []);
+  assert.strictEqual(r.checked, 2);
+});

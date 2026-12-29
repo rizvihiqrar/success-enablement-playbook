@@ -12,6 +12,18 @@ Product guides kept in Git, a review task opened for the enablement owner on eve
 | [Release workflow](.github/workflows/release-to-kb.yml) | A merged pull request labelled `customer-facing` opens a review issue with a draft summary and a checklist |
 | [Triage simulator](https://rizvihiqrar.github.io/success-enablement-playbook/) | Three practice scenarios: pick the right next step and read why |
 
+## Folders
+
+Each playbook folder has its own README with what is in it, how it is checked and how to add to it.
+
+| Folder | What it holds |
+| --- | --- |
+| [onboarding](playbook/onboarding/README.md) | 30-day ramp, discovery call guide, migration playbook and the safe import lesson |
+| [knowledge-base](playbook/knowledge-base/README.md) | Article template, 8 articles, error lookup, offline search page |
+| [ai-use](playbook/ai-use/README.md) | AI use policy pack, tool register and rollout checklist |
+| [release-notes](playbook/release-notes/README.md) | One note per customer-facing release |
+| [troubleshooting](playbook/troubleshooting/README.md) | Sign-in, reminders and web troubleshooting guides |
+
 ## How It Works
 
 1. A product change is described in a pull request, using the [template](.github/PULL_REQUEST_TEMPLATE.md): what changed, why it matters, and what to tell customers.
