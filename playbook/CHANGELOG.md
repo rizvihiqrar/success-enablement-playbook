@@ -15,7 +15,7 @@ Every release note in `release-notes/` must be listed here with the date and the
 
 ## 2026-12-28: Your first safe import
 
-- New guide: [your first safe import](onboarding/safe-import/first-safe-import.md), with a [column list](onboarding/safe-import/column-list.md), three practice files with seeded mistakes, an [answer key](onboarding/safe-import/answer-key.md) and a [quiz](onboarding/safe-import/quiz.md)
+- New guide: [your first safe import](onboarding/safe-import/first-safe-import.md), with a [column list](onboarding/safe-import/column-list.md), three practice files with built-in mistakes, an [answer key](onboarding/safe-import/answer-key.md) and a [quiz](onboarding/safe-import/quiz.md)
 - Updated: [customer migration playbook](onboarding/customer-migration-playbook.md) points to it
 
 ## 2026-12-27: Web troubleshooting for support engineers

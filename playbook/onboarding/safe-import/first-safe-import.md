@@ -8,11 +8,11 @@ applies_to: Tasklane 4.2
 
 Use this when it is your first time loading a file of many rows into a system, such as a list of stock, tasks or customers. A bulk import is fast, and one bad row can load half a batch or charge the wrong order. Seven small steps keep it safe. You do all of them, every time, in this order.
 
-The practice company is **Harbourlight Supplies**, an invented shop that gets boxes of stock each week. Its file is called a stock receipts upload: one line for each box that arrived. Every name and number here is made up.
+The practice company is **Harbourlight Supplies**, a mock shop that gets boxes of stock each week. Its file is called a stock receipts upload: one line for each box that arrived. Every name and number here is mock.
 
 ## What You Need
 
-- The three [practice files](practice-files/) with seeded mistakes (seeded means we put the mistakes in on purpose, so you can find them).
+- The three [practice files](practice-files/) with built-in mistakes (built in means we put the mistakes in on purpose, so you can find them).
 - The [column list](column-list.md), which says what each column may hold.
 - The [answer key](answer-key.md), to check yourself after you try. Do not open it first.
 - The [quiz](quiz.md), when you have finished.

@@ -4,9 +4,9 @@ last_reviewed: 2026-12-28
 applies_to: Tasklane 4.2
 ---
 
-# Answer Key: Seeded Mistakes
+# Answer Key: Built-in Mistakes
 
-Try the [practice files](practice-files/) first, following the steps in [your first safe import](first-safe-import.md). Row numbers are line numbers in the file, with the header as line 1. There are 7 seeded mistakes in 3 files, and the import-checks tool prints 4 problems for the first two files and refuses the third file until its header is fixed.
+Try the [practice files](practice-files/) first, following the steps in [your first safe import](first-safe-import.md). Row numbers are line numbers in the file, with the header as line 1. There are 7 built-in mistakes in 3 files, and the import-checks tool prints 4 problems for the first two files and refuses the third file until its header is fixed.
 
 ## receipts-week-1.csv
 

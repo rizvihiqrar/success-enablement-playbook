@@ -9,7 +9,7 @@ applies_to: Tasklane 4.2
 Ten questions about the [first safe import lesson](first-safe-import.md). Cover the answers and try each question first.
 
 1. What is the very first step, and why does it come first?
-2. What does "seeded" mean in the practice files?
+2. What does "built in" mean in the practice files?
 3. The header has 4 columns and the column list has 5. What do you do?
 4. A date is written 03/09/2026 and the list says year-month-day. How should it be written?
 5. Two lines have the same receipt id. May you delete one of them to make the problem go away?
