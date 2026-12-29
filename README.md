@@ -8,7 +8,7 @@ Product guides kept in Git, a review task opened for the enablement owner on eve
 
 | Part | What it shows |
 | --- | --- |
-| [Guides](playbook/) | Onboarding (including a customer migration and adoption playbook and a [first safe import lesson](playbook/onboarding/safe-import/first-safe-import.md) with practice files), a [support knowledge base](playbook/knowledge-base/) with a [search page](playbook/knowledge-base/search.html), release notes and troubleshooting, written as Markdown with an owner, a review date and a product version |
+| [Guides](playbook/) | Onboarding (including a customer migration and adoption playbook and a [first safe import lesson](playbook/onboarding/safe-import/first-safe-import.md) with practice files), a [support knowledge base](playbook/knowledge-base/) with a [search page](playbook/knowledge-base/search.html), an [AI use policy pack](playbook/ai-use/ai-use-policy-pack.md) with a tool register, a rollout and training checklist and a check that fails an overdue review, release notes and troubleshooting, written as Markdown with an owner, a review date and a product version |
 | [Release workflow](.github/workflows/release-to-kb.yml) | A merged pull request labelled `customer-facing` opens a review issue with a draft summary and a checklist |
 | [Triage simulator](https://rizvihiqrar.github.io/success-enablement-playbook/) | Three practice scenarios: pick the right next step and read why |
 
@@ -98,11 +98,12 @@ Limits of the link reader: it finds links written like `[text](file.md)` and ima
 
 | Folder | What is in it |
 | --- | --- |
-| `playbook/` | Guides: onboarding (with `safe-import/`: lesson, column list, practice files, answer key, quiz), knowledge-base (template, 8 articles, error lookup, search page, images), release-notes, troubleshooting, CHANGELOG.md |
+| `playbook/` | Guides: onboarding (with `safe-import/`: lesson, column list, practice files, answer key, quiz), knowledge-base (template, 8 articles, error lookup, search page, images), ai-use (policy pack, tool register, rollout and training checklist), release-notes, troubleshooting, CHANGELOG.md |
 | `scripts/` | `release-to-kb.js` (builds the review issue), `check-playbook.js` (the check), `omitted-steps.claims.txt` (the claims the omitted steps check reads) |
 | `scripts/repeated-claims.js`, `tests/repeated-claims.test.js` | The repeated claims check and its tests, with saved cases in `tests/fixtures/` |
 | `scripts/omitted-steps.js`, `tests/omitted-steps.test.js` | The omitted steps check and its tests, with saved cases in `tests/fixtures/` |
 | `scripts/kb-check.js`, `scripts/build-kb-search.js`, `tests/kb-check.test.js`, `tests/kb-search.test.js` | The knowledge base check, the search page builder and their tests, with seeded bad examples in `tests/fixtures/kb-bad/` |
+| `scripts/ai-use-check.js`, `tests/ai-use.test.js` | The AI use pack check (register, guide table and checklist agree; no tool takes Restricted data; an overdue review fails) and its tests |
 | `tests/` | Tests for the scripts and the simulator scenarios |
 | `docs/` | The triage simulator (plain HTML, CSS and JavaScript) |
 | `.github/` | Pull request template and the two workflows |
