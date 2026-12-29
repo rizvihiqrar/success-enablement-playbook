@@ -49,7 +49,7 @@ Read the last column as a ceiling. Harbour Assistant may take Public, Internal o
 2. Never type Restricted data into any tool. Never paste a password, a token or a card number, even to ask "is this valid?".
 3. A tool on trial may only see Public data until its review says otherwise.
 4. Read what the tool wrote before you use it. You are the author of anything you send, so a wrong answer is your wrong answer.
-5. Do not tell a customer that a person wrote something that a tool wrote, if they ask.
+5. If a customer asks whether a tool wrote something, tell them the truth.
 6. Tell the tool owner at once if you pasted something you should not have. Reporting early is never a reason for blame.
 
 ## Roll It Out

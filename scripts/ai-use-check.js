@@ -51,7 +51,13 @@ function checkAiUse({ root, asOf: asOfIn, now }) {
   const problems = [];
   const add = (file, line, code, message) => problems.push({ file, line, code, message });
 
-  const csv = parseCsv(readText(path.join(root, FILES.register)));
+  let csv;
+  try {
+    csv = parseCsv(readText(path.join(root, FILES.register)));
+  } catch (e) {
+    if (e instanceof InputError) throw new InputError(e.message.replace(/^error-lookup\.csv/, FILES.register));
+    throw e;
+  }
   const guide = readText(path.join(root, FILES.guide));
   const checklist = readText(path.join(root, FILES.checklist));
   const F = FILES.register;
@@ -103,10 +109,15 @@ function checkAiUse({ root, asOf: asOfIn, now }) {
   for (const t of tools.values()) {
     const row = guideTools.get(t.tool.toLowerCase());
     if (!row) add(G, 1, 'guide-missing-tool', `${t.tool} is in the register but not in the guide's Approved Tools table`);
-    else if (row[2] !== t.ceiling) add(G, 1, 'guide-ceiling', `${t.tool}: the guide says ${row[2]}, the register says ${t.ceiling}`);
+    else {
+      if (row[2] !== t.ceiling) add(G, 1, 'guide-ceiling', `${t.tool}: the guide says ${row[2]}, the register says ${t.ceiling}`);
+      const said = /\(trial\)/i.test(row[1]) ? 'trial' : /\(banned\)/i.test(row[1]) ? 'banned' : 'approved';
+      if (said !== t.status) add(G, 1, 'guide-status', `${t.tool}: the guide shows it as ${said}, the register says ${t.status}`);
+    }
   }
   for (const [key, row] of guideTools) if (!tools.has(key)) add(G, 1, 'guide-extra-tool', `${row[0]} is in the guide's table but not in the register`);
-  if (!/every 6 months/i.test(section(guide, 'Review It'))) add(G, 1, 'guide-cadence', 'the Review It section must say every 6 months, the cadence the check enforces');
+  const review = section(guide, 'Review It');
+  if (!/every 6 months/i.test(review) || !/trial tools every 3 months/i.test(review)) add(G, 1, 'guide-cadence', 'the Review It section must say every 6 months and trial tools every 3 months, the cadences the check enforces');
 
   // Training: every tool that needs it has a line. Rollout: every line names a week and an owner.
   const C = FILES.checklist;
@@ -120,7 +131,10 @@ function checkAiUse({ root, asOf: asOfIn, now }) {
   const start = lines.findIndex((l) => l.trim() === '## Rollout');
   const weeks = new Set();
   for (let i = start + 1; start >= 0 && i < lines.length && !/^## /.test(lines[i]); i += 1) {
-    if (!/^- \[[ x]\]/.test(lines[i])) continue;
+    if (!/^- \[[ x]\]/.test(lines[i])) {
+      if (/^\s*[-*+]\s/.test(lines[i])) add(C, i + 1, 'rollout-line', 'a rollout line must start with - [ ]');
+      continue;
+    }
     const m = /^- \[[ x]\] Week ([1-4]) \(([^)]+)\): \S/.exec(lines[i]);
     if (!m) add(C, i + 1, 'rollout-line', 'a rollout line must read "Week 1 to 4 (Owner): what to do"');
     else weeks.add(m[1]);

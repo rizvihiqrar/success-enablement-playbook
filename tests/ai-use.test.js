@@ -75,7 +75,7 @@ test('deliberate break: a personal account above Public is caught', () => {
 
 test('deliberate break: a missing owner, a bad status and a bad class are each caught', () => {
   assert.deepStrictEqual(codes(pack([REG, 'DraftDesk,Wording help for public posts and web pages,Iqrar Rizvi', 'DraftDesk,Wording help for public posts and web pages,'])), ['missing-owner']);
-  assert.deepStrictEqual(codes(pack([REG, 'Notewise,Meeting notes and action lists,Iqrar Rizvi,approved', 'Notewise,Meeting notes and action lists,Iqrar Rizvi,allowed'])), ['bad-status']);
+  assert.deepStrictEqual(codes(pack([REG, 'Notewise,Meeting notes and action lists,Iqrar Rizvi,approved', 'Notewise,Meeting notes and action lists,Iqrar Rizvi,allowed'])), ['bad-status', 'guide-status']);
   assert.deepStrictEqual(codes(pack([REG, 'approved,Internal', 'approved,Secret'])), ['bad-class', 'guide-ceiling']);
 });
 
@@ -106,9 +106,26 @@ test('deliberate break: the guide and the register disagree', () => {
   assert.deepStrictEqual(codes(pack([GUIDE, '| FreeGen Images | Not allowed (banned) | None |', '| FreeGen Images | Not allowed (banned) | None |\n| Ghost Writer | Anything | Public |'])), ['guide-extra-tool']);
 });
 
+test('deliberate break: the guide shows a different status from the register', () => {
+  assert.deepStrictEqual(codes(pack([GUIDE, 'Voice notes turned into text (trial)', 'Voice notes turned into text'])), ['guide-status']);
+  assert.deepStrictEqual(codes(pack([GUIDE, 'Not allowed (banned)', 'Picture maker'])), ['guide-status']);
+  assert.deepStrictEqual(codes(pack([REG, 'Notewise,Meeting notes and action lists,Iqrar Rizvi,approved', 'Notewise,Meeting notes and action lists,Iqrar Rizvi,trial'])), ['trial-too-high', 'review-too-far', 'guide-status']);
+});
+
+test('a broken register names the register, not another file', () => {
+  const r = run('--as-of', AS_OF, '--root', pack([REG, 'DraftDesk,Wording', 'DraftDesk,"Wording']));
+  assert.strictEqual(r.status, 2);
+  assert.match(r.stderr, /tools-register\.csv has a quote/);
+});
+
+test('a bullet in another style in the rollout list is caught', () => {
+  assert.deepStrictEqual(codes(pack([LIST, '- [ ] Week 2 (Team leads): list the AI tools', '* [ ] Week 2 (Team leads): list the AI tools'])), ['rollout-line']);
+});
+
 test('deliberate break: the guide changes its data classes or its review cadence', () => {
   assert.deepStrictEqual(codes(pack([GUIDE, '| Restricted | Anything', '| Secret | Anything'])), ['guide-classes']);
   assert.deepStrictEqual(codes(pack([GUIDE, '6 months', 'a year', true])), ['guide-cadence']);
+  assert.deepStrictEqual(codes(pack([GUIDE, 'trial tools every 3 months', 'trial tools every 6 months'])), ['guide-cadence']);
 });
 
 test('deliberate break: a tool that needs training but has no line, and a bad rollout line', () => {
