@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">Onboarding</title>
+  <desc id="d">Onboarding guides: a 30-day ramp, a first call and a safe import.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#16a34a"/>
+  <g fill="none" stroke="#4ade80" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M112 150V74M112 78h66l-14 20 14 20h-66"/>
+  </g>
+  <text x="250" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">Onboarding</text>
+  <text x="252" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">A 30-day ramp, a first call and a safe import.</text>
+</svg>

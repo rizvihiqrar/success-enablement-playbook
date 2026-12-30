@@ -1,3 +1,5 @@
+[![AI Use Policy Pack: Which AI tools a team may use, and what goes in.](../../docs/assets/banner-ai-use.svg)](README.md)
+
 # AI Use Policy Pack
 
 A worked example of how a small team decides which AI tools it may use, what may be typed into each one, and how the rule becomes daily habit. Mock company, not legal advice.

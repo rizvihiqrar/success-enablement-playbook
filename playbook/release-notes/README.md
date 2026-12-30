@@ -1,3 +1,5 @@
+[![Release Notes: What changed, why it matters, what to tell customers.](../../docs/assets/banner-release-notes.svg)](README.md)
+
 # Release Notes
 
 One page for each Tasklane release that customers will notice, written for the support and success team: what changed, why it matters, what to tell customers and what is not promised.

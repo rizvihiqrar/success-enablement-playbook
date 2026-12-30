@@ -1,6 +1,8 @@
+[![Support Knowledge Base: Eight help articles, a lookup and offline search.](../../docs/assets/banner-knowledge-base.svg)](README.md)
+
 # Support Knowledge Base
 
-Eight help-centre articles for **Tasklane** (an imaginary to-do app), a lookup from the words on a customer's screen to the right article, and an offline search page.
+Eight help-centre articles for **Tasklane** (a mock to-do app), a lookup from the words on a customer's screen to the right article, and an offline search page.
 
 [← Back to the playbook overview](../../README.md)
 

@@ -1,3 +1,5 @@
+[![Onboarding: A 30-day ramp, a first call and a safe import.](../../docs/assets/banner-onboarding.svg)](README.md)
+
 # Onboarding
 
 How a new customer team member gets up to speed in 30 days, how a first call with a customer goes, how a customer moves into Tasklane, and a hands-on lesson on loading a file without breaking anything.
