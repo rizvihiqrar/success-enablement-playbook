@@ -9,7 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const LIMITS = { pages: 30, chars: 60000, claims: 20, steps: 10, phraseChars: 200 };
+const LIMITS = { pages: 40, chars: 60000, claims: 20, steps: 10, phraseChars: 200 };
 
 const MARKS = /[*_`~]/g;
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();

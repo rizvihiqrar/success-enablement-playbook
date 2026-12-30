@@ -8,7 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const LIMITS = { pages: 30, chars: 60000, sentences: 800, minWords: 4, maxAdded: 8 };
+const LIMITS = { pages: 40, chars: 60000, sentences: 1200, minWords: 4, maxAdded: 8 };
 
 // Words that put a limit or a requirement on a claim. A copy that adds one of these has changed what the claim promises.
 const CONDITION_WORDS = ['if', 'unless', 'only', 'after', 'before', 'when', 'once', 'until', 'within', 'except', 'provided', 'while', 'never', 'always', 'at least', 'at most', 'no more than', 'no longer'];

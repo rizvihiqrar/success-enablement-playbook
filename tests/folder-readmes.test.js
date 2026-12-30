@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const FOLDERS = ['ai-use', 'knowledge-base', 'onboarding', 'release-notes', 'troubleshooting'];
+const FOLDERS = ['ai-use', 'compliance', 'knowledge-base', 'leadership', 'onboarding', 'product', 'projects', 'release-notes', 'troubleshooting'];
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const links = (text) => [...text.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1]).filter((l) => !/^(https?:|#|mailto:)/.test(l));
 
@@ -36,7 +36,7 @@ test('each folder README mentions every file in its folder', () => {
   }
 });
 
-test('the root README links to all five folder READMEs', () => {
+test('the root README links to every folder README', () => {
   const root = read('README.md');
   for (const f of FOLDERS) assert.ok(root.includes(`](playbook/${f}/README.md)`), `root README does not link to ${f}`);
 });

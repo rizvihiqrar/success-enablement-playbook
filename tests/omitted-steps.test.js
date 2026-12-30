@@ -229,13 +229,13 @@ test('pages with no name are called Page N and empty pages are skipped', () => {
   assert.strictEqual(r.claims[0].pages[0].page, 'Page 1');
 });
 
-test('only the first 30 pages are read', () => {
-  const pages = Array.from({ length: 32 }, (_, i) => page(`P${i}`, 'text'));
+test('only the first 40 pages are read', () => {
+  const pages = Array.from({ length: 42 }, (_, i) => page(`P${i}`, 'text'));
   const r = check(pages, CLAIM);
   assert.strictEqual(r.state, 'ready');
-  assert.ok(r.issues.includes('Only the first 30 pages were read.'));
+  assert.ok(r.issues.includes('Only the first 40 pages were read.'));
   const r2 = check(pages, 'When: text\nNeeds: x');
-  assert.strictEqual(r2.counts.pages, 30);
+  assert.strictEqual(r2.counts.pages, 40);
 });
 
 test('only the first 60,000 characters of a page are read', () => {

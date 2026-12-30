@@ -5,12 +5,13 @@
   "private": true,
   "scripts": {
     "test": "node --test",
-    "check": "node scripts/check-playbook.js && node scripts/repeated-claims.js && node scripts/omitted-steps.js && node scripts/kb-check.js --as-of today && node scripts/build-kb-search.js --check && node scripts/ai-use-check.js --as-of today",
+    "check": "node scripts/check-playbook.js && node scripts/repeated-claims.js && node scripts/omitted-steps.js && node scripts/kb-check.js --as-of today && node scripts/build-kb-search.js --check && node scripts/training-audit.js --as-of 2026-12-31 && node scripts/ai-use-check.js --as-of today",
     "claims": "node scripts/repeated-claims.js",
     "claims:strict": "node scripts/repeated-claims.js --strict",
     "omitted": "node scripts/omitted-steps.js",
     "omitted:strict": "node scripts/omitted-steps.js --strict",
     "kb": "node scripts/kb-check.js --as-of today",
+    "audit": "node scripts/training-audit.js --as-of today",
     "ai-use": "node scripts/ai-use-check.js --as-of today",
     "kb:build": "node scripts/build-kb-search.js"
   },
