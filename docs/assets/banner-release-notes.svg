@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">Release Notes</title>
+  <desc id="d">Release notes written for the support and success team.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#ea580c"/>
+  <g fill="none" stroke="#fb923c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M122 70h56a8 8 0 0 1 8 8v64a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V78a8 8 0 0 1 8-8zM130 94h40M130 110h40M130 126h24"/>
+  </g>
+  <text x="250" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">Release Notes</text>
+  <text x="252" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">What changed, why it matters, what to tell customers.</text>
+</svg>

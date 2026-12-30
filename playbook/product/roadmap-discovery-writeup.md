@@ -75,7 +75,7 @@ Build option A first: it solves the most-repeated request at half the effort of 
 
 ### Not Now
 
-Chat reminders wait for a second round of calls: the confidence is only 50% because two customers wanted a different chat tool. Dark mode is parked. If three more calls raise recurring tasks, it moves to second place.
+Chat reminders wait for a second round of calls: the confidence is only 50% because two customers wanted a different chat tool. Dark mode is parked. Recurring tasks already score second (16.0), but they take 6 weeks and rank below saved filters (42.7), so they are the next build after it. If three more calls raise them, the Reach and the score rise and the order is checked again.
 
 ## Checklist
 

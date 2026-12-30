@@ -9,7 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const LIMITS = { pages: 30, chars: 60000, claims: 20, steps: 10, phraseChars: 200 };
+const LIMITS = { pages: 40, chars: 60000, claims: 20, steps: 10, phraseChars: 200 };
 
 const MARKS = /[*_`~]/g;
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
@@ -198,6 +198,7 @@ function markdownFiles(dir) {
 function readPlaybook(root) {
   return markdownFiles(root)
     .filter((file) => path.basename(file) !== 'CHANGELOG.md') // the changelog lists changes, not steps
+    .filter((file) => path.basename(file) !== 'README.md') // a folder README describes the folder; it is not a guide
     .map((file) => ({ name: path.basename(file, '.md'), text: fs.readFileSync(file, 'utf8') }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }

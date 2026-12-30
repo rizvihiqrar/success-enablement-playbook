@@ -61,6 +61,7 @@ function audit(csvText, asOf, soonDays = DEFAULT_SOON) {
     if (cells.length !== HEADER.length || !person || !course) { add('Unreadable', 'wrong number of columns or an empty name'); continue; }
     const due = parseDate(requiredBy);
     if (!due) { add('Unreadable', `required_by is not a date (${requiredBy})`); continue; }
+    if (validMonths !== '' && (!Number.isInteger(Number(validMonths)) || Number(validMonths) <= 0)) { add('Unreadable', `valid_months is not a whole number (${validMonths})`); continue; }
     if (completed === '') {
       if (due < today) add('Overdue', `required by ${requiredBy}, ${Math.round((today - due) / DAY_MS)} days ago, not done`);
       continue;

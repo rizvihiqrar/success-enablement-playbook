@@ -44,7 +44,7 @@ for (const rel of GUIDES) {
 test('the README page count matches the number of guides the checks read', () => {
   const count = (dir) => fs.readdirSync(dir, { withFileTypes: true }).reduce((n, e) => {
     const full = path.join(dir, e.name);
-    return n + (e.isDirectory() ? count(full) : e.name.endsWith('.md') && e.name !== 'CHANGELOG.md' ? 1 : 0);
+    return n + (e.isDirectory() ? count(full) : e.name.endsWith('.md') && e.name !== 'CHANGELOG.md' && e.name !== 'README.md' ? 1 : 0);
   }, 0);
   const pages = count(path.join(ROOT, 'playbook'));
   assert.match(read('README.md'), new RegExp(`The result on the ${pages} pages today`));

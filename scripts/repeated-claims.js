@@ -8,7 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const LIMITS = { pages: 30, chars: 60000, sentences: 800, minWords: 4, maxAdded: 8 };
+const LIMITS = { pages: 40, chars: 60000, sentences: 1200, minWords: 4, maxAdded: 8 };
 
 // Words that put a limit or a requirement on a claim. A copy that adds one of these has changed what the claim promises.
 const CONDITION_WORDS = ['if', 'unless', 'only', 'after', 'before', 'when', 'once', 'until', 'within', 'except', 'provided', 'while', 'never', 'always', 'at least', 'at most', 'no more than', 'no longer'];
@@ -162,6 +162,7 @@ function markdownFiles(dir) {
 function readPlaybook(root) {
   return markdownFiles(root)
     .filter((file) => path.basename(file) !== 'CHANGELOG.md') // the changelog repeats guide wording on purpose
+    .filter((file) => path.basename(file) !== 'README.md') // a folder README describes the folder; it is not a guide
     .map((file) => ({ name: path.relative(root, file).split(path.sep).join('/'), text: fs.readFileSync(file, 'utf8') }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }

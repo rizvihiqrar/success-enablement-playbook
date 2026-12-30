@@ -33,6 +33,9 @@ test('bad dates, bad months, a future completion and short rows are unreadable',
   assert.deepStrictEqual(kinds('A,C,soon,,\nA,C,2026-01-01,2026-13-45,12\nA,C,2026-01-01,2026-01-02,x\nA,C,2026-01-01,2027-05-01,\nA,C\n'),
     ['Unreadable', 'Unreadable', 'Unreadable', 'Unreadable', 'Unreadable']);
 });
+test('a bad valid_months is unreadable even when the course is not done yet', () => {
+  assert.deepStrictEqual(kinds('A,C,2027-03-01,,abc\n'), ['Unreadable']);
+});
 test('months are counted on the calendar and clamp to the end of a short month', () => {
   assert.strictEqual(addMonths(parseDate('2026-01-31'), 1).toISOString().slice(0, 10), '2026-02-28');
 });

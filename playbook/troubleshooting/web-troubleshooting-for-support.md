@@ -1,6 +1,6 @@
 ---
 owner: Iqrar Rizvi
-last_reviewed: 2026-12-27
+last_reviewed: 2026-12-28
 applies_to: Tasklane 4.2
 ---
 
@@ -80,6 +80,7 @@ Take a screenshot with both the page and the open tools in it, so the time and t
 - Never paste a cookie, a token or a password into a report. In the Network tab these appear under **Headers**. Leave Headers out unless engineering asks for a named header.
 - Cover other people's names and task titles in screenshots if the customer has not agreed to share them.
 - Say in the report that you removed something, so nobody thinks the report is missing it by mistake.
+- Do not paste a customer's details into an AI tool to tidy the report unless the [AI use policy pack](../ai-use/ai-use-policy-pack.md) says that tool may take Customer data.
 
 ## If You Still Cannot Tell
 

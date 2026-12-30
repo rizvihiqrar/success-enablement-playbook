@@ -65,4 +65,5 @@ The follow-up for Marco is two bookings and a note to his lead. The follow-up fo
 
 - It reads dates and months only. It does not check that the course content was right.
 - A person who has left must be removed from the file by hand.
+- The records file is split on commas, so a name or course with a comma in it (even in quotes) is reported as Unreadable. Write the name without the comma.
 - Months are counted on the calendar: a completion on 31 January valid for one month ends on 28 February.

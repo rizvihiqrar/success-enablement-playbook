@@ -229,13 +229,13 @@ test('pages with no name are called Page N and empty pages are skipped', () => {
   assert.strictEqual(r.claims[0].pages[0].page, 'Page 1');
 });
 
-test('only the first 30 pages are read', () => {
-  const pages = Array.from({ length: 32 }, (_, i) => page(`P${i}`, 'text'));
+test('only the first 40 pages are read', () => {
+  const pages = Array.from({ length: 42 }, (_, i) => page(`P${i}`, 'text'));
   const r = check(pages, CLAIM);
   assert.strictEqual(r.state, 'ready');
-  assert.ok(r.issues.includes('Only the first 30 pages were read.'));
+  assert.ok(r.issues.includes('Only the first 40 pages were read.'));
   const r2 = check(pages, 'When: text\nNeeds: x');
-  assert.strictEqual(r2.counts.pages, 30);
+  assert.strictEqual(r2.counts.pages, 40);
 });
 
 test('only the first 60,000 characters of a page are read', () => {
@@ -324,4 +324,12 @@ test('only ordinary endings count: user is not username, time is not timeout, si
 test('page names that collide are kept apart: Guide, Guide and Guide (2) become three pages', () => {
   const r = check([page('Guide', 'The key turns on.'), page('Guide', 'The key turns on.'), page('Guide (2)', 'The key turns on.')], CLAIM);
   assert.deepStrictEqual(r.claims[0].pages.map((p) => p.page).sort(), ['Guide', 'Guide (2)', 'Guide (2) (2)']);
+});
+
+test('a folder README.md is not read as a guide', () => {
+  const os = require('os');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'omitted-'));
+  fs.writeFileSync(path.join(root, 'guide.md'), '# Guide\n\nPass it to the team.\n');
+  fs.writeFileSync(path.join(root, 'README.md'), '# Folder\n\nPass it to the team.\n');
+  assert.deepStrictEqual(readPlaybook(root).map((p) => p.name), ['guide']);
 });
