@@ -8,7 +8,7 @@ Product guides kept in Git, a review task opened for the enablement owner on eve
 
 | Part | What it shows |
 | --- | --- |
-| [Guides](playbook/) | Onboarding (including a customer migration and adoption playbook and a [first safe import lesson](playbook/onboarding/safe-import/first-safe-import.md) with practice files), a [support knowledge base](playbook/knowledge-base/) with a [search page](playbook/knowledge-base/search.html), release notes and troubleshooting, written as Markdown with an owner, a review date and a product version |
+| [Guides](playbook/) | Onboarding (including a customer migration and adoption playbook and a [first safe import lesson](playbook/onboarding/safe-import/first-safe-import.md) with practice files), a [support knowledge base](playbook/knowledge-base/) with a [search page](playbook/knowledge-base/search.html), release notes and troubleshooting, plus [team lead and escalation coaching](playbook/leadership/escalation-coaching.md), [roadmap and trade-off write-ups](playbook/product/), a [statement of work and change request pack](playbook/projects/) and a [training compliance audit](playbook/compliance/), written as Markdown with an owner, a review date and a product version |
 | [Release workflow](.github/workflows/release-to-kb.yml) | A merged pull request labelled `customer-facing` opens a review issue with a draft summary and a checklist |
 | [Triage simulator](https://rizvihiqrar.github.io/success-enablement-playbook/) | Three practice scenarios: pick the right next step and read why |
 
@@ -66,7 +66,7 @@ Needs: do not guess a cause
 
 A page makes the claim when one line of it has all the words of the `When:` line. It covers a step when one of its lines has all the words of the `Needs:` line, or when it links to another guide that does (one hop, by file name such as `cannot-sign-in.md`). Small words such as "the" and "must" are ignored, and a word matches the same word with an ordinary ending (s, es, d, ed, ing, er, ers) when the shorter one has 4 or more letters (state, states; list, listing), so "user" is not "username". The report is Markdown: each claim, each page that makes it, and each step marked Covered, Covered by a link, or Missing.
 
-The result on the 21 pages today (8 guides, the 4 pages of the safe import lesson, and the 8 knowledge base articles and their template), with 5 claims: 1 step is left out on 1 page. The sign-in guide ("If Nothing Fixes It") says to pass the case to the support team but, unlike the reminders guide, does not say not to guess a cause. The other claims (reminders at the wrong time, saved filters being private, the locked account, a first import) are fully covered, some by a link to another guide.
+The result on the 29 pages today (8 guides, the 4 pages of the safe import lesson, the 8 knowledge base articles and their template, and the 8 leadership, product, project and compliance pages), with 5 claims: 1 step is left out on 1 page. The sign-in guide ("If Nothing Fixes It") says to pass the case to the support team but, unlike the reminders guide, does not say not to guess a cause. The other claims (reminders at the wrong time, saved filters being private, the locked account, a first import) are fully covered, some by a link to another guide.
 
 The check is read-only: it never changes a guide. `npm run check` prints the report as information and never fails because of it. `npm run omitted:strict` exits with an error when at least one step is left out, when a limit cut the reading short, or when nothing could be checked (an empty or mistyped claims file).
 
@@ -94,12 +94,33 @@ npm run kb:build
 
 Limits of the link reader: it finds links written like `[text](file.md)` and images like `![alt](file.svg)` on one line. A link with a space or a bracket in its target, an image inside a link (`[![alt](a.svg)](b.md)`), and a link split over two lines are not supported. Web and mail links are not followed, and links inside code are ignored.
 
+## Leadership, Product, Project And Compliance Guides
+
+Five more guides, each with an Overview first and a worked example on mock data:
+
+| Guide | What it gives you |
+| --- | --- |
+| [Team Lead And Escalation Coaching](playbook/leadership/escalation-coaching.md) | When to escalate, a four-line escalation note and a weekly 20-minute coaching conversation (GROW) |
+| [Roadmap And Discovery Write-Up](playbook/product/roadmap-discovery-writeup.md) | A one-page structure and RICE scoring, worked on nine mock discovery calls |
+| [System-Design Trade-Off Write-Ups](playbook/product/trade-off-writeups.md) | A template and two worked examples that keep the reason for a design choice |
+| [Statement Of Work Pack](playbook/projects/statement-of-work-template.md) | A statement of work template, a [change request](playbook/projects/change-request-template.md) template and a [filled mock example](playbook/projects/example-statement-of-work.md) |
+| [Training Compliance Audit](playbook/compliance/training-compliance-audit.md) | A guide, a [printable checklist](playbook/compliance/training-audit-checklist.md) and a script check on a records file |
+
+### Training Audit Check
+
+```
+npm run audit
+```
+
+Reads [sample-training-records.csv](playbook/compliance/sample-training-records.csv) (person, course, required by, completed, valid months) and lists what is Overdue, Expired, Expiring Soon (within 30 days by default) or Unreadable. `--as-of` is required (a date, or `today`), so the same file and date give the same report; `--file` points to other records, `--soon` changes the window and `--strict` exits 1 when anything is found. Bad input exits 2. It never changes the file. `npm run check` prints the report as of 2026-12-31 for information. The tests (`tests/training-audit.test.js`) cover each finding, the calendar rule for months, the exit codes and the sample file. A second test file (`tests/batch1-guides.test.js`) fails the build if one of the eight pages above loses its Overview, its AI-draft note or its mock wording, is missing from this README or the changelog, or if the page count above goes stale.
+
 ## Files
 
 | Folder | What is in it |
 | --- | --- |
-| `playbook/` | Guides: onboarding (with `safe-import/`: lesson, column list, practice files, answer key, quiz), knowledge-base (template, 8 articles, error lookup, search page, images), release-notes, troubleshooting, CHANGELOG.md |
+| `playbook/` | Guides: leadership, product, projects (statement of work pack), compliance (training audit, checklist, sample records), onboarding (with `safe-import/`: lesson, column list, practice files, answer key, quiz), knowledge-base (template, 8 articles, error lookup, search page, images), release-notes, troubleshooting, CHANGELOG.md |
 | `scripts/` | `release-to-kb.js` (builds the review issue), `check-playbook.js` (the check), `omitted-steps.claims.txt` (the claims the omitted steps check reads) |
+| `scripts/training-audit.js`, `tests/training-audit.test.js`, `tests/batch1-guides.test.js` | The training audit check, the guide structure checks and their tests |
 | `scripts/repeated-claims.js`, `tests/repeated-claims.test.js` | The repeated claims check and its tests, with saved cases in `tests/fixtures/` |
 | `scripts/omitted-steps.js`, `tests/omitted-steps.test.js` | The omitted steps check and its tests, with saved cases in `tests/fixtures/` |
 | `scripts/kb-check.js`, `scripts/build-kb-search.js`, `tests/kb-check.test.js`, `tests/kb-search.test.js` | The knowledge base check, the search page builder and their tests, with seeded bad examples in `tests/fixtures/kb-bad/` |

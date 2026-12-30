@@ -2,6 +2,12 @@
 
 Every release note in `release-notes/` must be listed here with the date and the guides it changed. The playbook check fails if one is missing.
 
+## 2026-12-30: Leadership, product, project and compliance guides
+
+- New: [team lead and escalation coaching](leadership/escalation-coaching.md), [roadmap and discovery write-up](product/roadmap-discovery-writeup.md) and [system-design trade-off write-ups](product/trade-off-writeups.md)
+- New: a statement of work pack: [template](projects/statement-of-work-template.md), [change request template](projects/change-request-template.md) and a [filled mock example](projects/example-statement-of-work.md)
+- New: [training compliance audit](compliance/training-compliance-audit.md) with a [checklist](compliance/training-audit-checklist.md), sample records and a script check run by `npm run audit`
+
 ## 2026-12-28: Support knowledge base starter
 
 - New: a [knowledge base](knowledge-base/article-template.md) with an article template, 8 example articles, an error-to-fix lookup and an offline search page
