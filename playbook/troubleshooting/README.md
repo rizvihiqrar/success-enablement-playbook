@@ -1,3 +1,5 @@
+[![Troubleshooting: Step-by-step checks, in order, with a way out.](../../docs/assets/banner-troubleshooting.svg)](README.md)
+
 # Troubleshooting
 
 Step-by-step guides for the support team: what to check, in what order, and what to tell the customer. Each one ends with what to do when nothing fixes it.

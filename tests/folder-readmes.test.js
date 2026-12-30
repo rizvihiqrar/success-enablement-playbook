@@ -40,3 +40,15 @@ test('the root README links to all five folder READMEs', () => {
   const root = read('README.md');
   for (const f of FOLDERS) assert.ok(root.includes(`](playbook/${f}/README.md)`), `root README does not link to ${f}`);
 });
+
+test('each folder README starts with a banner image whose file exists and has alt text', () => {
+  for (const f of FOLDERS) {
+    const rel = `playbook/${f}/README.md`;
+    const first = read(rel).split(/\r?\n/)[0];
+    const m = first.match(/^\[?!\[([^\]]+)\]\(([^)\s]+\.svg)\)/);
+    assert.ok(m, `${rel} must start with a banner image that has alt text`);
+    const target = path.resolve(ROOT, path.dirname(rel), m[2]);
+    assert.ok(fs.existsSync(target), `${rel}: banner file ${m[2]} does not exist`);
+    assert.ok(fs.readFileSync(target, 'utf8').trimStart().startsWith('<svg'), `${rel}: banner is not an SVG`);
+  }
+});

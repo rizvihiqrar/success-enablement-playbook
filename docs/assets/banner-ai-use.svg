@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="t d">
+  <title id="t">AI Use Policy Pack</title>
+  <desc id="d">A policy pack for choosing and using AI tools safely.</desc>
+  <rect width="1280" height="240" rx="12" fill="#0f172a"/>
+  <rect x="0" y="228" width="1280" height="12" fill="#7c3aed"/>
+  <g fill="none" stroke="#a78bfa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="116" y="82" width="68" height="60" rx="10"/><path d="M134 82V68M166 82V68M134 112h0M166 112h0M138 130h24"/>
+  </g>
+  <text x="250" y="112" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#f8fafc">AI Use Policy Pack</text>
+  <text x="252" y="162" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#cbd5e1">Which AI tools a team may use, and what goes in.</text>
+</svg>
