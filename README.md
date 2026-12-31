@@ -1,16 +1,17 @@
 # Success Enablement Playbook
 
-Product guides kept in Git, a review task opened for the enablement owner on every customer-facing change, and a short simulator where new hires practice before real cases.
+Product guides kept in Git, a review task opened for the enablement owner on every customer-facing change, and a hub page with a searchable guide catalog and a short simulator where new hires practice before real cases.
 
 > **Tasklane** is an imaginary team to-do app with reminders and saved filters, so nothing here comes from a real company or customer.
 
-## The Three Parts
+## The Four Parts
 
 | Part | What it shows |
 | --- | --- |
 | [Guides](playbook/) | Onboarding (including a customer migration and adoption playbook and a [first safe import lesson](playbook/onboarding/safe-import/first-safe-import.md) with practice files), a [support knowledge base](playbook/knowledge-base/) with a [search page](playbook/knowledge-base/search.html), an [AI use policy pack](playbook/ai-use/ai-use-policy-pack.md) with a tool register, a rollout and training checklist and a check that fails an overdue review, release notes and troubleshooting, plus [team lead and escalation coaching](playbook/leadership/escalation-coaching.md), [roadmap and trade-off write-ups](playbook/product/), a [statement of work and change request pack](playbook/projects/) and a [training compliance audit](playbook/compliance/), written as Markdown with an owner, a review date and a product version |
 | [Release workflow](.github/workflows/release-to-kb.yml) | A merged pull request labelled `customer-facing` opens a review issue with a draft summary and a checklist |
-| [Triage simulator](https://rizvihiqrar.github.io/success-enablement-playbook/) | Three practice scenarios: pick the right next step and read why |
+| [Guide catalog](https://rizvihiqrar.github.io/success-enablement-playbook/#catalog) | Every guide in one searchable list, with topic, owner, last reviewed date and version, built from the files so none is forgotten |
+| [Triage simulator](https://rizvihiqrar.github.io/success-enablement-playbook/#simulator) | Three practice scenarios: pick the right next step, read why, then review your result and replay the ones you missed |
 
 ## Folders
 
@@ -33,7 +34,8 @@ Each playbook folder has its own README with what is in it, how it is checked an
 1. A product change is described in a pull request, using the [template](.github/PULL_REQUEST_TEMPLATE.md): what changed, why it matters, and what to tell customers.
 2. When it is merged with the `customer-facing` label, the workflow turns those three sections into a review issue for the enablement owner. Nothing publishes by itself: a person checks the draft, updates the guides and closes the issue.
 3. The guide changes go through their own pull request. The [playbook check](scripts/check-playbook.js) fails the build if a guide has no owner, review date or version, if a link is broken, or if a release note is missing from the [changelog](playbook/CHANGELOG.md).
-4. New hires practice the common problems in the simulator before their first cases.
+4. The [catalog](docs/catalog.json) is rebuilt from the guides with `npm run catalog`, and the check fails if it is out of date, so a new guide cannot be left off the hub page.
+5. New hires practice the common problems in the simulator before their first cases.
 
 An AI assistant can write a first draft of a guide from rough notes, which I then correct by hand. It is not part of the automation, because every draft needs a person to check it first.
 
@@ -44,7 +46,16 @@ npm test
 npm run check
 ```
 
-No packages are needed, only Node 20 or newer. The simulator is a plain web page: [open it live](https://rizvihiqrar.github.io/success-enablement-playbook/), or open `docs/index.html`.
+The checks need no packages, only Node 20 or newer. The hub is a plain web page: [open it live](https://rizvihiqrar.github.io/success-enablement-playbook/). To run it on your own computer, run `npm run serve` and open http://127.0.0.1:4180/ (the catalog is read from `docs/catalog.json`, so opening `docs/index.html` as a file does not show it). The browser tests need `npm ci` and `npx playwright install chromium firefox`, then `npm run test:e2e`. How the hub is built is in [TECHNICAL.md](TECHNICAL.md).
+
+## The Hub Page
+
+The page in `docs/` has two views, chosen with tabs (and the links `#catalog` and `#simulator`):
+
+- **Guide Catalog:** every guide with title, topic, owner, last reviewed, version and a one-line description. The search box and the topic buttons both filter, a line says how many guides are shown, and the first 10 show until you choose Show all. Each guide links to its file on GitHub.
+- **Triage Simulator:** three scenarios with progress, a clear marker for your answer and the best answer, the reason and a link to the guide. Your Result shows a score, a review of each scenario, **Try missed scenarios** and **Start again**.
+
+The header and the left menu copy the look of [my portfolio](https://iqrar-rizvi.github.io/) (its stylesheet and fonts are copied into `docs/assets/`, with a test that fails if they drift). Everything on the page is mock data: Tasklane is imaginary, nothing you type is sent or saved, and no data is uploaded.
 
 ## Repeated Claims Check
 
@@ -142,5 +153,7 @@ Reads [sample-training-records.csv](playbook/compliance/sample-training-records.
 | `scripts/kb-check.js`, `scripts/build-kb-search.js`, `tests/kb-check.test.js`, `tests/kb-search.test.js` | The knowledge base check, the search page builder and their tests, with built-in bad examples in `tests/fixtures/kb-bad/` |
 | `scripts/ai-use-check.js`, `tests/ai-use.test.js` | The AI use pack check (register, guide table and checklist agree; no tool takes Restricted data; an overdue review fails) and its tests |
 | `tests/` | Tests for the scripts and the simulator scenarios |
-| `docs/` | The triage simulator (plain HTML, CSS and JavaScript) |
+| `docs/` | The hub page: guide catalog and triage simulator (plain HTML, CSS and JavaScript), `catalog.json` (built from the guides), `assets/` (portfolio stylesheet and fonts, copied) |
+| `scripts/build-catalog.js`, `tests/build-catalog.test.js` | The catalog builder with its `--check`, and its tests |
+| `e2e/`, `playwright.config.mjs`, `scripts/serve-docs.js` | The browser tests (Chromium and Firefox, with axe in both themes) and the small server they use |
 | `.github/` | Pull request template and the two workflows |

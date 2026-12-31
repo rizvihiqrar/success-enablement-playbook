@@ -18,3 +18,16 @@ jobs:
           node-version: 20
       - run: npm test
       - run: npm run check
+  browser:
+    # Pinned: Playwright 1.56 does not support the newer ubuntu-latest image (the portfolio pins the same way)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox
+      - name: Browser tests (hub page, Chromium and Firefox)
+        run: npm run test:e2e
