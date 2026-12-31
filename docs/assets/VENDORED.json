@@ -1,0 +1,30 @@
+{
+  "note": "Copied, not linked. If the portfolio design changes, copy these files again from the portfolio repo and update the hashes here on purpose (node scripts/vendor-hashes.js prints them).",
+  "source": {
+    "repo": "rizvihiqrar/rizvihiqrar.github.io (the portfolio, https://iqrar-rizvi.github.io/)",
+    "commit": "19e2f68",
+    "copied_on": "2026-12-30",
+    "from": {
+      "site.css": "src/site.css",
+      "fonts/*": "assets/fonts/*"
+    }
+  },
+  "files": {
+    "site.css": "a752e1b8252a57dae604bb4e27e4e357adac9fc99b268ea233cbc2cf0ae131e2",
+    "fonts/roboto.woff2": "1404ca348bd75ef836f4dd8b6f2cc719458642d1237c368296b2fc652dca47dc",
+    "fonts/jetbrains-mono.woff2": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be",
+    "fonts/OFL-Roboto.txt": "061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41",
+    "fonts/OFL-JetBrainsMono.txt": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+  },
+  "tokens": {
+    "dark": {
+      "--page": "#0e1013",
+      "--card": "#15181d",
+      "--border": "rgba(255,255,255,.08)",
+      "--accent": "#d97757"
+    },
+    "light": {
+      "--accent": "#b4532f"
+    }
+  }
+}
