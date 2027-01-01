@@ -32,7 +32,7 @@
       "last_reviewed": "2026-12-30",
       "applies_to": "Tasklane 4.2",
       "version": "4.2",
-      "description": "This is the statement of work template and change request template filled in for one mock project: a customer, Harbour Row Studio (mock), moving its…"
+      "description": "This is the statement of work template and change request template filled in for one mock project: a customer, Harbour Row Studio (mock), moving its team into Tasklane."
     },
     {
       "title": "Roadmap And Discovery Write-Up",
@@ -76,7 +76,7 @@
       "last_reviewed": "2026-12-30",
       "applies_to": "Tasklane 4.2",
       "version": "4.2",
-      "description": "A new team lead has two jobs that pull in different directions: help the team get better, and make sure customers with a serious problem reach the…"
+      "description": "A new team lead has two jobs that pull in different directions: help the team get better, and make sure customers with a serious problem reach the right person fast."
     },
     {
       "title": "Training Audit Checklist",
@@ -197,7 +197,7 @@
       "last_reviewed": "2026-12-27",
       "applies_to": "Tasklane 4.2",
       "version": "4.2",
-      "description": "Use this when a customer team is moving its work into Tasklane from something else, such as shared spreadsheets, a chat channel or an older to-do…"
+      "description": "Use this when a customer team is moving its work into Tasklane from something else, such as shared spreadsheets, a chat channel or an older to-do tool."
     },
     {
       "title": "Discovery Call Guide",
@@ -351,7 +351,7 @@
       "last_reviewed": "2026-11-12",
       "applies_to": "Tasklane 4.2",
       "version": "4.2",
-      "description": "Customers can now save a combination of filters (for example \"assigned to me, due this week, high priority\") under a name and open it again with one…"
+      "description": "Customers can now save a combination of filters (for example \"assigned to me, due this week, high priority\") under a name and open it again with one click."
     }
   ]
 }
