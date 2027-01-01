@@ -31,7 +31,9 @@ test.describe('shell', () => {
     await expect(rail).toHaveText(['About Me', 'Operations', 'Enablement', 'QA Automation', 'Training', 'Projects', 'Art']);
     for (const href of await rail.evaluateAll((a) => a.map((x) => x.href))) expect(href.startsWith(PORTFOLIO)).toBe(true);
     await expect(page.locator('#rail a[aria-current]')).toHaveText('Enablement');
-    await expect(page.getByRole('link', { name: 'Back to portfolio' })).toHaveAttribute('href', PORTFOLIO);
+    await expect(page.getByRole('link', { name: 'Back to portfolio' })).toHaveCount(0);
+    await expect(page.locator('.pb-crumbs a')).toHaveText(['Enablement']);
+    await expect(page.locator('.pb-crumbs a')).toHaveAttribute('href', PORTFOLIO + '#enablement');
     for (const name of ['LinkedIn', 'Instagram', 'X', 'GitHub']) await expect(page.locator(`header a[aria-label^="${name}"]`)).toHaveCount(1);
     await expect(page.locator('header a[aria-label^="Email"]')).toHaveAttribute('href', PORTFOLIO);
     await expect(page.locator('.pb-note')).toContainText('Tasklane is an imaginary product');
