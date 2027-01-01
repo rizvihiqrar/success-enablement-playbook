@@ -10,6 +10,7 @@ const path = require('path');
 const REPO_URL = 'https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/';
 const LABELS = { 'ai-use': 'AI use', 'knowledge-base': 'Knowledge base', 'release-notes': 'Release notes' };
 const MAX_DESCRIPTION = 150;
+const MAX_SENTENCE = 240; // a whole first sentence reads better than a cut one
 const MIN_DESCRIPTION = 30;
 
 const topicLabel = (folder) => LABELS[folder] || folder.charAt(0).toUpperCase() + folder.slice(1);
@@ -39,11 +40,11 @@ const plain = (s) => s
   .replace(/\s+/g, ' ')
   .trim();
 
-// Keeps the first sentence when it fits; otherwise cuts at a word with an ellipsis.
+// Keeps the first sentence when it fits (up to MAX_SENTENCE); otherwise cuts at a word with an ellipsis.
 function clip(s) {
   if (s.length <= MAX_DESCRIPTION) return s;
   const sentence = /^.{30,}?[.!?](?=\s|$)/.exec(s);
-  if (sentence && sentence[0].length <= MAX_DESCRIPTION) return sentence[0];
+  if (sentence && sentence[0].length <= MAX_SENTENCE) return sentence[0];
   const cut = s.slice(0, MAX_DESCRIPTION - 1);
   return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s]+$/, '') + '\u2026';
 }
